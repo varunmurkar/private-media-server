@@ -241,36 +241,51 @@ func (m Model) viewWelcome() string {
 
 // viewDirectorySelection renders the directory selection screen
 func (m Model) viewDirectorySelection() string {
-	// If using directory picker, show it
-	if m.usingDirPicker {
-		return m.dirPicker.View()
-	}
-
-	// Fallback view (shouldn't normally be shown)
 	var b strings.Builder
 
+	// Background content
 	b.WriteString("\n")
-	b.WriteString(renderTitle("📁 Selected Directories"))
+	b.WriteString(renderTitle("📁 Directory Selection"))
+	b.WriteString("\n\n")
+	b.WriteString(renderSubtitle("Choose folders to monitor for music, videos, and podcasts"))
 	b.WriteString("\n\n")
 
-	if m.musicDir != "" {
-		b.WriteString(mutedStyle.Render(fmt.Sprintf("Music:    %s", m.musicDir)))
-		b.WriteString("\n")
+	// Show selected directories if any
+	if m.musicDir != "" || m.videoDir != "" || m.podcastDir != "" {
+		var dirs []string
+		if m.musicDir != "" {
+			dirs = append(dirs, fmt.Sprintf("Music:    %s", m.musicDir))
+		}
+		if m.videoDir != "" {
+			dirs = append(dirs, fmt.Sprintf("Videos:   %s", m.videoDir))
+		}
+		if m.podcastDir != "" {
+			dirs = append(dirs, fmt.Sprintf("Podcasts: %s", m.podcastDir))
+		}
+
+		if len(dirs) > 0 {
+			b.WriteString(boxStyle.Render(strings.Join(dirs, "\n")))
+			b.WriteString("\n\n")
+		}
 	}
-	if m.videoDir != "" {
-		b.WriteString(mutedStyle.Render(fmt.Sprintf("Videos:   %s", m.videoDir)))
-		b.WriteString("\n")
-	}
-	if m.podcastDir != "" {
-		b.WriteString(mutedStyle.Render(fmt.Sprintf("Podcasts: %s", m.podcastDir)))
+
+	if !m.usingDirPicker {
+		b.WriteString(renderHelp("Press Enter to select directories"))
 		b.WriteString("\n")
 	}
 
-	b.WriteString("\n")
-	b.WriteString(renderHelp("Press Enter to continue"))
-	b.WriteString("\n")
+	background := b.String()
 
-	return b.String()
+	// If using directory picker, overlay it on top
+	if m.usingDirPicker {
+		// Center the modal
+		modal := m.dirPicker.View()
+
+		// Simple overlay - show background with modal on top
+		return background + "\n" + modal
+	}
+
+	return background
 }
 
 // viewFeatureSelection renders the feature selection screen

@@ -50,7 +50,7 @@ A Go-based Terminal User Interface (TUI) application for installing and configur
 
 > [!NOTE]
 > **Intentionally Excluded Features**
-> 
+>
 > The following features are intentionally not included (non-goals):
 > - Cloud sync/library (local and local network only)
 > - AI-based recommendations
@@ -59,6 +59,26 @@ A Go-based Terminal User Interface (TUI) application for installing and configur
 > - Spotify streaming service integration
 
 ## Installation
+
+> [!NOTE]
+> **Implementation Status**
+>
+> This is a working prototype with core features implemented:
+> - ✅ **TUI Framework** - Fully functional Bubble Tea interface
+> - ✅ **Directory Picker** - Modal file browser for selecting music/video/podcast folders
+> - ✅ **Feature Selection** - Toggle optional features (Web UI, EasyEffects, Network Access)
+> - ✅ **Auto-Detection** - Package manager, audio backend, terminal emulator
+> - ✅ **Configuration Generators** - MPD and RMPC config file creation
+> - ✅ **Installer Modules** - MPD, MPC, RMPC installation logic
+>
+> **Not Yet Wired Up** (framework ready, needs integration):
+> - ⏳ Actual installation execution
+> - ⏳ EasyEffects installation and configuration
+> - ⏳ Web interface installation (myMPD/Rompr)
+> - ⏳ Dashboard service monitoring
+> - ⏳ Backup/restore functionality
+> - ⏳ Metadata editor
+> - ⏳ File system watcher
 
 ```bash
 # Clone the repository
@@ -79,9 +99,9 @@ go build -o mpd-installer
    ./mpd-installer
    ```
 
-2. **Select music directories** - Choose folders for Music, Videos, Podcasts, etc.
+2. **Select music directories** - Use the modal file browser to choose folders for Music, Videos, Podcasts
 
-3. **Choose optional features**:
+3. **Choose optional features** - Toggle checkboxes for:
    - Web interface (myMPD/Rompr)
    - EasyEffects audio processing
 

@@ -107,7 +107,7 @@ func (m DirectoryPickerModel) Update(msg tea.Msg) (DirectoryPickerModel, tea.Cmd
 	return m, cmd
 }
 
-// View renders the directory picker
+// View renders the directory picker as a modal
 func (m DirectoryPickerModel) View() string {
 	if m.quitting {
 		return ""
@@ -119,7 +119,7 @@ func (m DirectoryPickerModel) View() string {
 	titleStyle := lipgloss.NewStyle().
 		Foreground(lipgloss.Color("#7C3AED")).
 		Bold(true).
-		Padding(1, 2)
+		Padding(0, 1)
 
 	var title string
 	switch m.currentType {
@@ -138,9 +138,9 @@ func (m DirectoryPickerModel) View() string {
 	if len(m.selectedDirs) > 0 {
 		selectedStyle := lipgloss.NewStyle().
 			Foreground(lipgloss.Color("#10B981")).
-			Padding(0, 2)
+			Padding(0, 1)
 
-		b.WriteString(selectedStyle.Render("Selected directories:"))
+		b.WriteString(selectedStyle.Render("Selected:"))
 		b.WriteString("\n")
 
 		for i, dir := range m.selectedDirs {
@@ -155,7 +155,7 @@ func (m DirectoryPickerModel) View() string {
 			}
 			b.WriteString(lipgloss.NewStyle().
 				Foreground(lipgloss.Color("#6B7280")).
-				Padding(0, 2).
+				Padding(0, 1).
 				Render(fmt.Sprintf("  %s %s", label, dir)))
 			b.WriteString("\n")
 		}
@@ -164,25 +164,33 @@ func (m DirectoryPickerModel) View() string {
 
 	// File picker
 	b.WriteString(m.filepicker.View())
-	b.WriteString("\n\n")
+	b.WriteString("\n")
 
 	// Help text
 	helpStyle := lipgloss.NewStyle().
 		Foreground(lipgloss.Color("#6B7280")).
-		Italic(true)
+		Italic(true).
+		Padding(0, 1)
 
-	b.WriteString(helpStyle.Render("↑/↓ Navigate • Enter to select current directory • s to skip • q to quit"))
-	b.WriteString("\n")
+	b.WriteString(helpStyle.Render("↑/↓ Navigate • Enter to select • s to skip • q to quit"))
 
 	if m.err != nil {
 		errorStyle := lipgloss.NewStyle().
 			Foreground(lipgloss.Color("#EF4444")).
-			Bold(true)
-		b.WriteString("\n")
+			Bold(true).
+			Padding(0, 1)
+		b.WriteString("\n\n")
 		b.WriteString(errorStyle.Render(fmt.Sprintf("Error: %s", m.err)))
 	}
 
-	return b.String()
+	// Wrap in a modal box
+	modalStyle := lipgloss.NewStyle().
+		Border(lipgloss.RoundedBorder()).
+		BorderForeground(lipgloss.Color("#7C3AED")).
+		Padding(1, 2).
+		Width(70)
+
+	return modalStyle.Render(b.String())
 }
 
 // GetSelectedDirs returns the selected directories
